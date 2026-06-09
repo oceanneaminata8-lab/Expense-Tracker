@@ -1,0 +1,6 @@
+
+> fintrack-backend@1.0.0 start
+> node src/index.js
+
+✅  FinTrack API  →  http://localhost:8000
+📦  Environment  →  development

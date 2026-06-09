@@ -1,0 +1,176 @@
+<div
+  class="flex flex-col md:flex-row h-screen w-screen overflow-hidden bg-surface-alt text-on-surface"
+  [class.system-shell]="currentScreen !== 'login' && currentScreen !== 'register' && currentScreen !== 'home'">
+  
+  @if (currentScreen !== 'login' && currentScreen !== 'register' && currentScreen !== 'home') {
+    <!-- Mobile Header -->
+    <header class="system-mobile-header md:hidden w-full bg-surface border-b border-border px-md py-sm flex items-center justify-between z-40 shrink-0 shadow-sm">
+      <div class="flex items-center gap-sm">
+        <button (click)="toggleMobileMenu()" class="p-xs hover:bg-surface-muted rounded-lg transition-colors flex items-center justify-center text-primary" aria-label="Toggle navigation menu">
+          <span class="material-symbols-outlined text-[24px]">
+            {{ isMobileMenuOpen ? 'close' : 'menu' }}
+          </span>
+        </button>
+        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[18px]">payments</span>
+        </div>
+        <div class="flex flex-col">
+          <h2 class="text-sm font-bold text-on-surface leading-tight">FinTrack Pro</h2>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Backdrop -->
+    <div *ngIf="isMobileMenuOpen" (click)="toggleMobileMenu()" class="md:hidden fixed inset-0 bg-black/40 z-40 transition-opacity"></div>
+
+    <!-- Sidebar -->
+    <aside [ngClass]="isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
+           data-system-sidebar
+           class="fixed md:static inset-y-0 left-0 w-64 h-full bg-surface border-r border-border flex flex-col py-md px-sm z-50 transition-transform duration-300 ease-in-out shrink-0 shadow-soft">
+      
+      <div class="mb-lg px-sm hidden md:flex items-center gap-sm">
+        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-soft">
+          <span class="material-symbols-outlined">payments</span>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-on-surface">FinTrack Pro</h2>
+          <p class="text-[10px] text-on-surface-muted uppercase tracking-wider font-semibold">Wealth Management</p>
+        </div>
+      </div>
+      
+      <nav class="flex-grow space-y-xs overflow-y-auto pr-xs custom-scrollbar">
+        <p class="px-sm text-[10px] font-bold text-on-surface-muted uppercase mb-xs mt-md">Main Menu</p>
+        
+        <button (click)="navigateTo('dashboard')" [class.bg-primary]="currentScreen === 'dashboard'" [class.text-white]="currentScreen === 'dashboard'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+        </button>
+        
+        <button (click)="navigateTo('income')" [class.bg-primary]="currentScreen === 'income'" [class.text-white]="currentScreen === 'income'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">payments</span> Income
+        </button>
+        
+        <button (click)="navigateTo('expenses')" [class.bg-primary]="currentScreen === 'expenses'" [class.text-white]="currentScreen === 'expenses'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span> Expenses
+        </button>
+
+        <button (click)="navigateTo('history')" [class.bg-primary]="currentScreen === 'history'" [class.text-white]="currentScreen === 'history'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">history</span> History Logs
+        </button>
+
+        <p class="px-sm text-[10px] font-bold text-on-surface-muted uppercase mb-xs mt-md">Planning & Tools</p>
+
+        <button (click)="navigateTo('search')" [class.bg-primary]="currentScreen === 'search'" [class.text-white]="currentScreen === 'search'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">manage_search</span> Search & Filters
+        </button>
+
+        <button (click)="navigateTo('calendar')" [class.bg-primary]="currentScreen === 'calendar'" [class.text-white]="currentScreen === 'calendar'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">calendar_month</span> Financial Calendar
+        </button>
+
+        <button (click)="navigateTo('accounts')" [class.bg-primary]="currentScreen === 'accounts'" [class.text-white]="currentScreen === 'accounts'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span> Accounts Portfolio
+        </button>
+
+        <button (click)="navigateTo('budget')" [class.bg-primary]="currentScreen === 'budget'" [class.text-white]="currentScreen === 'budget'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">calendar_apps_script</span> Budget Planner
+        </button>
+
+        <button (click)="navigateTo('savings')" [class.bg-primary]="currentScreen === 'savings'" [class.text-white]="currentScreen === 'savings'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">track_changes</span> Savings Targets
+        </button>
+
+        <button (click)="navigateTo('recurring')" [class.bg-primary]="currentScreen === 'recurring'" [class.text-white]="currentScreen === 'recurring'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">autorenew</span> Recurring Flows
+        </button>
+
+        <p class="px-sm text-[10px] font-bold text-on-surface-muted uppercase mb-xs mt-md">Analysis</p>
+
+        <button (click)="navigateTo('currency')" [class.bg-primary]="currentScreen === 'currency'" [class.text-white]="currentScreen === 'currency'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">currency_exchange</span> Currency Converter
+        </button>
+
+        <button (click)="navigateTo('reports')" [class.bg-primary]="currentScreen === 'reports'" [class.text-white]="currentScreen === 'reports'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">analytics</span> Charts & Reports
+        </button>
+
+        <button (click)="navigateTo('export')" [class.bg-primary]="currentScreen === 'export'" [class.text-white]="currentScreen === 'export'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">file_download</span> Export Statements
+        </button>
+
+        <p class="px-sm text-[10px] font-bold text-on-surface-muted uppercase mb-xs mt-md">Admin</p>
+
+        <button (click)="navigateTo('admin')" [class.bg-primary]="currentScreen === 'admin'" [class.text-white]="currentScreen === 'admin'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span> Administrative Desk
+        </button>
+
+        <button (click)="navigateTo('notifications')" [class.bg-primary]="currentScreen === 'notifications'" [class.text-white]="currentScreen === 'notifications'" class="w-full flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-muted hover:bg-primary/10 hover:text-primary transition-all text-left text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">notifications_active</span> Notifications Center
+        </button>
+      </nav>
+      
+      <div class="mt-auto pt-md border-t border-border">
+        <button (click)="navigateTo('home')" class="w-full bg-surface border border-border text-on-surface-muted py-sm rounded-lg text-xs font-semibold flex items-center justify-center gap-xs hover:bg-surface-muted transition-all">
+          <span class="material-symbols-outlined text-[16px]">logout</span> Sign Out
+        </button>
+      </div>
+    </aside>
+  }
+
+  <main data-system-workspace class="flex-grow flex flex-col h-full overflow-y-auto bg-surface-alt">
+    @if (currentScreen === 'home') {
+      <app-welcome (onNavigate)="navigateTo($event)"></app-welcome>
+    }
+    @else if (currentScreen === 'login') {
+      <app-login class="w-full" (onHome)="navigateTo('home')" (onNavigate)="navigateTo('register')" (onLoginSuccess)="navigateTo('dashboard')"></app-login>
+    } 
+    @else if (currentScreen === 'register') {
+      <app-register class="w-full" (onHome)="navigateTo('home')" (onNavigate)="navigateTo('login')" (onRegisterSuccess)="navigateTo('dashboard')"></app-register>
+    } 
+    @else if (currentScreen === 'dashboard') {
+      <app-dashboard class="w-full h-full"></app-dashboard>
+    } 
+    @else if (currentScreen === 'income') {
+      <app-income class="w-full h-full"></app-income>
+    } 
+    @else if (currentScreen === 'expenses') {
+      <app-expenses class="w-full h-full"></app-expenses>
+    } 
+    @else if (currentScreen === 'history') {
+      <app-transaction-history class="w-full h-full"></app-transaction-history>
+    } 
+    @else if (currentScreen === 'search') {
+      <app-search-filters class="w-full h-full"></app-search-filters>
+    } 
+    @else if (currentScreen === 'calendar') {
+      <app-financial-calendar class="w-full h-full"></app-financial-calendar>
+    } 
+    @else if (currentScreen === 'accounts') {
+      <app-accounts class="w-full h-full"></app-accounts>
+    } 
+    @else if (currentScreen === 'budget') {
+      <app-budget class="w-full h-full"></app-budget>
+    } 
+    @else if (currentScreen === 'savings') {
+      <app-savings class="w-full h-full"></app-savings>
+    } 
+    @else if (currentScreen === 'recurring') {
+      <app-recurring class="w-full h-full"></app-recurring>
+    } 
+    @else if (currentScreen === 'currency') {
+      <app-currency class="w-full h-full"></app-currency>
+    } 
+    @else if (currentScreen === 'reports') {
+      <app-reports class="w-full h-full"></app-reports>
+    } 
+    @else if (currentScreen === 'export') {
+      <app-export-data class="w-full h-full"></app-export-data>
+    } 
+    @else if (currentScreen === 'admin') {
+      <app-admin-dashboard class="w-full h-full"></app-admin-dashboard>
+    } 
+    @else if (currentScreen === 'notifications') {
+      <app-notifications class="w-full h-full"></app-notifications>
+    }
+  </main>
+
+</div>

@@ -1,0 +1,95 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-md">
+    <div>
+      <h1 class="text-3xl font-bold text-primary">Multi-Account Portfolios</h1>
+      <p class="text-on-surface-variant text-sm">Consolidate liquid cash reserves, banking ledgers, mobile network wallets, and credit liabilities.</p>
+    </div>
+    
+    <div class="bg-primary text-white py-sm px-md rounded-xl shadow-md">
+      <span class="text-[10px] block uppercase tracking-wider font-semibold opacity-80">Consolidated Liquid Net Worth</span>
+      <h2 class="text-xl font-bold">{{ consolidatedNetWorth | number }} FCFA</h2>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-md items-start">
+    
+    <div class="bg-surface-container-lowest p-md border border-outline-variant rounded-xl shadow-sm space-y-md">
+      <div>
+        <h3 class="text-base font-bold text-primary">Link New Ledger Account</h3>
+        <p class="text-xs text-on-surface-variant">Track new liquidity platforms or card vectors.</p>
+      </div>
+
+      <hr class="border-outline-variant" />
+
+      <form (ngSubmit)="createNewAccount()" class="space-y-sm">
+        <div>
+          <label class="text-[11px] font-bold text-primary block mb-xs">Custom Ledger Name</label>
+          <input type="text" [(ngModel)]="newName" name="name" placeholder="e.g., Pocket Cash, Business Checking" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-xs">
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Account Type Category</label>
+            <select [(ngModel)]="newType" name="type" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface">
+              <option value="Cash">Cash Liquidity</option>
+              <option value="Bank">Bank Account</option>
+              <option value="Mobile Money">Mobile Money (MoMo)</option>
+              <option value="Credit Card">Credit Card</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Institution Platform</label>
+            <input type="text" [(ngModel)]="newInstitution" name="institution" placeholder="e.g., MTN, SGBC, Cash" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-xs">
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Initial Current Balance</label>
+            <input type="number" [(ngModel)]="newBalance" name="balance" placeholder="Amount (FCFA)" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" required />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Identifier / Number (Optional)</label>
+            <input type="text" [(ngModel)]="newNumber" name="number" placeholder="e.g., Last 4 Digits" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-primary text-white py-sm rounded-lg text-xs font-semibold hover:bg-opacity-90 transition-all flex items-center justify-center gap-xs mt-md">
+          <span class="material-symbols-outlined text-[16px]">account_balance_wallet</span> Initialize Account Vector
+        </button>
+      </form>
+    </div>
+
+    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-sm">
+      <div *ngFor="let acc of accountsList" 
+           [ngClass]="acc.colorClass"
+           class="p-md rounded-xl border border-l-8 shadow-sm flex flex-col justify-between h-36 transition-transform hover:scale-[1.01]">
+        
+        <div class="flex justify-between items-start">
+          <div class="space-y-[2px]">
+            <span class="text-[10px] uppercase font-bold tracking-wider opacity-70">{{ acc.type }}</span>
+            <h3 class="font-bold text-base leading-tight">{{ acc.name }}</h3>
+            <p class="text-xs font-medium opacity-80">{{ acc.institution }}</p>
+          </div>
+          
+          <span class="material-symbols-outlined text-lg opacity-80">
+            {{ acc.type === 'Cash' ? 'payments' : acc.type === 'Bank' ? 'account_balance' : acc.type === 'Mobile Money' ? 'phone_android' : 'credit_card' }}
+          </span>
+        </div>
+
+        <div class="flex justify-between items-end border-t border-black/5 pt-xs">
+          <span class="text-[10px] font-mono tracking-widest opacity-60">
+            {{ acc.accountNumber ? acc.accountNumber : 'UNLINKED REFERENCE' }}
+          </span>
+          <span class="text-base font-bold">
+            {{ acc.balance | number }} FCFA
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

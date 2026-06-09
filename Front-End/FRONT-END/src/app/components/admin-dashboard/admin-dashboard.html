@@ -1,0 +1,122 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary dark:text-indigo-400">Administration Console</h1>
+    <p class="text-on-surface-variant dark:text-slate-400 text-sm">Monitor system health parameters, audit cross-account financial records, and manage tenant authentication privileges.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+    
+    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 p-md rounded-xl shadow-sm flex items-center justify-between">
+      <div>
+        <span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant dark:text-slate-400">Total Tenants</span>
+        <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mt-xs">{{ stats.totalRegisteredUsers }}</h3>
+      </div>
+      <span class="material-symbols-outlined text-2xl text-blue-500 bg-blue-50 dark:bg-blue-950/40 p-sm rounded-lg">group</span>
+    </div>
+
+    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 p-md rounded-xl shadow-sm flex items-center justify-between">
+      <div>
+        <span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant dark:text-slate-400">Active Node Links</span>
+        <h3 class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-xs">{{ stats.activeSubscribersCount }}</h3>
+      </div>
+      <span class="material-symbols-outlined text-2xl text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 p-sm rounded-lg">how_to_reg</span>
+    </div>
+
+    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 p-md rounded-xl shadow-sm flex items-center justify-between">
+      <div>
+        <span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant dark:text-slate-400">Suspended Nodes</span>
+        <h3 class="text-xl font-bold text-red-600 dark:text-red-400 mt-xs">{{ stats.suspendedAccountsCount }}</h3>
+      </div>
+      <span class="material-symbols-outlined text-2xl text-red-500 bg-red-50 dark:bg-red-950/40 p-sm rounded-lg">no_accounts</span>
+    </div>
+
+    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 p-md rounded-xl shadow-sm flex items-center justify-between">
+      <div>
+        <span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant dark:text-slate-400">Gross Network Volume</span>
+        <h3 class="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-xs">{{ stats.grossProcessedVolumeFCFA | number }} CFA</h3>
+      </div>
+      <span class="material-symbols-outlined text-2xl text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 p-sm rounded-lg">analytics</span>
+    </div>
+
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-md items-start">
+    
+    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+      <div class="p-md bg-slate-50 dark:bg-slate-800/40 border-b border-outline-variant dark:border-slate-800">
+        <h3 class="text-sm font-bold text-primary dark:text-indigo-400">Tenant Identity Operations Registry</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100/50 dark:bg-slate-900 border-b border-outline-variant dark:border-slate-800 text-on-surface-variant dark:text-slate-400 font-semibold">
+              <th class="p-sm">User Profile</th>
+              <th class="p-sm">Status Flag</th>
+              <th class="p-sm text-center">Enforcement Activity</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant dark:divide-slate-800">
+            <tr *ngFor="let usr of usersList" class="hover:bg-slate-50/40 dark:hover:bg-slate-800/20">
+              <td class="p-sm">
+                <div class="font-bold text-slate-800 dark:text-slate-200">{{ usr.username }}</div>
+                <div class="text-[10px] text-on-surface-variant dark:text-slate-400">{{ usr.email }}</div>
+              </td>
+              <td class="p-sm">
+                <span [ngClass]="usr.status === 'Active' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400'" class="px-xs py-[2px] rounded font-bold text-[10px]">
+                  {{ usr.status }}
+                </span>
+              </td>
+              <td class="p-sm text-center">
+                <button (click)="toggleUserAccountStatus(usr)" 
+                        [ngClass]="usr.status === 'Active' ? 'bg-red-700 hover:bg-red-800' : 'bg-emerald-700 hover:bg-emerald-800'"
+                        class="text-white px-sm py-xs rounded text-[10px] font-semibold transition-all">
+                  {{ usr.status === 'Active' ? 'Suspend Access' : 'Reactivate' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+      <div class="p-md bg-slate-50 dark:bg-slate-800/40 border-b border-outline-variant dark:border-slate-800">
+        <h3 class="text-sm font-bold text-primary dark:text-indigo-400">Live Infrastructure Transaction Stream</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100/50 dark:bg-slate-900 border-b border-outline-variant dark:border-slate-800 text-on-surface-variant dark:text-slate-400 font-semibold">
+              <th class="p-sm">TX Node ID</th>
+              <th class="p-sm">User Context</th>
+              <th class="p-sm text-right">Value Delta</th>
+              <th class="p-sm text-center">Audit Risk State</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant dark:divide-slate-800">
+            <tr *ngFor="let tx of globalTransactions" class="hover:bg-slate-50/40 dark:hover:bg-slate-800/20">
+              <td class="p-sm font-mono font-bold text-on-surface-variant dark:text-slate-400">{{ tx.id }}</td>
+              <td class="p-sm">
+                <div class="font-medium text-slate-800 dark:text-slate-200">{{ tx.user }}</div>
+                <div class="text-[10px] opacity-60">{{ tx.timestamp }}</div>
+              </td>
+              <td class="p-sm text-right font-mono font-bold" [ngClass]="tx.type === 'Income' ? 'text-emerald-600' : 'text-red-600'">
+                {{ tx.type === 'Income' ? '+' : '-' }}{{ tx.amount | number }} CFA
+              </td>
+              <td class="p-sm text-center">
+                <span (click)="toggleAuditSecurityStatus(tx)"
+                      [ngClass]="tx.status === 'Settled' ? 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 cursor-pointer border border-amber-300'"
+                      class="px-xs py-[2px] rounded font-bold text-[10px] cursor-pointer select-none">
+                  {{ tx.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>

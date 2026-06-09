@@ -1,0 +1,78 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+    <div>
+      <h1 class="text-3xl font-bold text-primary dark:text-indigo-400">Financial Calendar</h1>
+      <p class="text-on-surface-variant dark:text-slate-400 text-sm">Monitor scheduled cash inflows, critical utility bills, and daily expense timelines in a consolidated calendar view.</p>
+    </div>
+    
+    <div class="flex items-center gap-xs bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 px-xs py-xs rounded-xl shadow-sm self-start sm:self-center">
+      <button (click)="changeMonth(-1)" class="p-sm hover:bg-slate-100 dark:hover:bg-slate-800 text-primary dark:text-indigo-400 rounded-lg transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+      </button>
+      <span class="text-xs font-bold px-md text-slate-800 dark:text-slate-100 min-w-[120px] text-center">
+        {{ monthNames[currentMonth] }} {{ currentYear }}
+      </span>
+      <button (click)="changeMonth(1)" class="p-sm hover:bg-slate-100 dark:hover:bg-slate-800 text-primary dark:text-indigo-400 rounded-lg transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-md text-xs bg-white dark:bg-slate-900 border border-outline-variant dark:border-slate-800 p-sm rounded-xl">
+    <span class="font-bold text-[10px] uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mr-xs">Event Legend:</span>
+    <div class="flex items-center gap-xs">
+      <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
+      <span class="text-slate-700 dark:text-slate-300 font-medium">Expected Income Stream</span>
+    </div>
+    <div class="flex items-center gap-xs">
+      <span class="w-2.5 h-2.5 bg-amber-500 rounded-full"></span>
+      <span class="text-slate-700 dark:text-slate-300 font-medium">Mandatory Invoiced Bill</span>
+    </div>
+    <div class="flex items-center gap-xs">
+      <span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+      <span class="text-slate-700 dark:text-slate-300 font-medium">Logged Operational Expense</span>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+    
+    <div class="grid grid-cols-7 text-center border-b border-outline-variant dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 font-bold text-slate-700 dark:text-slate-300 text-xs py-sm">
+      <div>Sun</div>
+      <div>Mon</div>
+      <div>Tue</div>
+      <div>Wed</div>
+      <div>Thu</div>
+      <div>Fri</div>
+      <div>Sat</div>
+    </div>
+
+    <div class="grid grid-cols-7 min-h-[600px] divide-x divide-y divide-outline-variant dark:divide-slate-800 border-l border-t border-transparent">
+      <div *ngFor="let cell of daysGrid" 
+           [ngClass]="cell.isCurrentMonth ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/50 dark:bg-slate-950/40 opacity-40'"
+           class="p-xs flex flex-col min-h-[100px] group transition-all hover:bg-slate-50/30 dark:hover:bg-slate-800/10 relative">
+        
+        <span [ngClass]="cell.isCurrentMonth ? 'text-slate-800 dark:text-slate-200 font-bold' : 'text-slate-400'" 
+              class="text-[11px] self-end mb-xs mr-xs">
+          {{ cell.dayNumber }}
+        </span>
+
+        <div class="flex-grow space-y-[2px] overflow-y-auto max-h-[85px] pr-[1px]">
+          <div *ngFor="let ev of cell.events"
+               [ngClass]="{
+                 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60': ev.type === 'Income',
+                 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60': ev.type === 'Bill',
+                 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/60': ev.type === 'Expense'
+               }"
+               class="px-xs py-[2px] rounded border text-[9px] font-medium tracking-tight truncate flex items-center justify-between gap-xs shadow-sm">
+            <span class="truncate font-semibold">{{ ev.title }}</span>
+            <span class="font-mono opacity-90 shrink-0">{{ ev.amount | number }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

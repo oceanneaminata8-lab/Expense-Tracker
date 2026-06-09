@@ -1,0 +1,101 @@
+<main class="auth-page">
+  <section class="auth-visual" aria-label="FinTrack financial overview">
+    <button type="button" class="brand" (click)="onHome.emit()" aria-label="Return to home">
+      <span class="brand-mark material-symbols-outlined">account_balance_wallet</span>
+      <span>FinTrack Pro</span>
+    </button>
+
+    <div class="finance-art" aria-hidden="true">
+      <div class="art-glow"></div>
+      <div class="coin coin-one">$</div>
+      <div class="coin coin-two">+</div>
+      <div class="chart-card">
+        <div class="chart-top">
+          <span class="material-symbols-outlined">monitoring</span>
+          <span>Growth</span>
+        </div>
+        <div class="chart-bars">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="phone-speaker"></div>
+        <span class="material-symbols-outlined wallet-icon">account_balance_wallet</span>
+        <p>Available balance</p>
+        <strong>$24,850</strong>
+        <div class="mini-line"></div>
+      </div>
+      <div class="trend-arrow material-symbols-outlined">trending_up</div>
+    </div>
+
+    <div class="visual-copy">
+      <p>YOUR MONEY, MADE CLEAR</p>
+      <h1>Track today.<br>Build tomorrow.</h1>
+      <span>One calm place for spending, income, and savings.</span>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-form-wrap">
+      <div class="auth-heading">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>LOGIN</h2>
+        <p>Sign in to continue to your financial dashboard.</p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="auth-alert error" role="alert">{{ errorMessage }}</div>
+      }
+      @if (successMessage) {
+        <div class="auth-alert success" role="status">{{ successMessage }}</div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <div class="field-control">
+            <span class="material-symbols-outlined">mail</span>
+            <input id="login-email" formControlName="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+            <small>Enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="field-control">
+            <span class="material-symbols-outlined">lock</span>
+            <input id="login-password" formControlName="password" type="password" autocomplete="current-password" placeholder="Your password">
+          </div>
+          @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+            <small>Password is required.</small>
+          }
+        </div>
+
+        <div class="form-meta">
+          <label class="remember">
+            <input type="checkbox">
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="text-button">Forgot password?</button>
+        </div>
+
+        <button class="auth-submit" type="submit" [disabled]="isLoading">
+          <span>{{ isLoading ? 'SIGNING IN...' : 'LOGIN' }}</span>
+          <span class="material-symbols-outlined">{{ isLoading ? 'progress_activity' : 'arrow_forward' }}</span>
+        </button>
+
+        <p class="switch-copy">
+          New to FinTrack?
+          <button type="button" (click)="onNavigate.emit()">Create an account</button>
+        </p>
+      </form>
+
+      <button type="button" class="demo-link" (click)="useDemoAccount()">
+        <span class="material-symbols-outlined">play_circle</span>
+        Use demo account
+      </button>
+    </div>
+  </section>
+</main>

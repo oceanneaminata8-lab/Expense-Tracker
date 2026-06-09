@@ -1,0 +1,93 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div class="flex justify-between items-end">
+    <div>
+      <h1 class="text-3xl font-bold text-primary">Alerts & Notifications Center</h1>
+      <p class="text-on-surface-variant text-sm">Review triggered threshold violations, upcoming bills, and transactional anomalies.</p>
+    </div>
+    <button *ngIf="unreadCount > 0" (click)="markAllAsRead()" class="text-xs font-semibold text-primary hover:underline flex items-center gap-xs">
+      <span class="material-symbols-outlined text-sm">playlist_add_check</span> Clear Outstanding Flags
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-md items-start">
+    
+    <div class="lg:col-span-2 space-y-sm">
+      <div *ngIf="alertsLog.length === 0" class="p-xl text-center bg-surface-container-lowest border border-dashed rounded-xl text-on-surface-variant text-xs">
+        <span class="material-symbols-outlined text-xl block mb-xs text-outline">notifications_off</span> No pending alerts logged inside your workspace index.
+      </div>
+
+      <div *ngFor="let alertItem of alertsLog" 
+           [ngClass]="{'opacity-75 bg-slate-50/50': alertItem.isRead, 'bg-white border-l-4': !alertItem.isRead}"
+           class="p-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex gap-md justify-between items-start transition-all duration-300">
+        
+        <div class="flex gap-sm items-start">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-[2px]"
+               [ngClass]="{
+                 'bg-red-50 text-red-600': alertItem.type === 'danger',
+                 'bg-yellow-50 text-yellow-700': alertItem.type === 'warning',
+                 'bg-emerald-50 text-emerald-600': alertItem.type === 'success'
+               }">
+            <span class="material-symbols-outlined text-[18px]">
+              {{ alertItem.type === 'danger' ? 'gpp_bad' : alertItem.type === 'warning' ? 'running_with_errors' : 'verified' }}
+            </span>
+          </div>
+
+          <div class="space-y-[2px]">
+            <div class="flex items-center gap-xs">
+              <h4 class="font-bold text-primary text-sm leading-tight">{{ alertItem.title }}</h4>
+              <span *ngIf="!alertItem.isRead" class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">{{ alertItem.message }}</p>
+            <span class="text-[10px] text-outline block pt-xs font-medium">{{ alertItem.timestamp }}</span>
+          </div>
+        </div>
+
+        <button (click)="clearNotification(alertItem.id)" class="text-outline hover:text-black transition-colors">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm space-y-md">
+      <div>
+        <h3 class="text-base font-bold text-primary">Channel Infrastructure Rules</h3>
+        <p class="text-xs text-on-surface-variant">Configure peripheral communication lines for outbound event cascades.</p>
+      </div>
+
+      <hr class="border-outline-variant" />
+
+      <div class="space-y-sm">
+        <label class="flex items-center justify-between cursor-pointer p-xs hover:bg-slate-50 rounded-lg">
+          <div class="space-y-[1px]">
+            <span class="text-xs font-bold text-primary block">Email Notification Pipeline</span>
+            <span class="text-[10px] text-on-surface-variant block">Dispatches digest logs weekly.</span>
+          </div>
+          <input type="checkbox" [(ngModel)]="emailEnabled" class="accent-primary w-4 h-4" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer p-xs hover:bg-slate-50 rounded-lg">
+          <div class="space-y-[1px]">
+            <span class="text-xs font-bold text-primary block">Twilio SMS Gateway Engine</span>
+            <span class="text-[10px] text-on-surface-variant block">Enables immediate transactional mobile texts.</span>
+          </div>
+          <input type="checkbox" [(ngModel)]="smsEnabled" class="accent-primary w-4 h-4" />
+        </label>
+      </div>
+
+      <div class="space-y-xs pt-xs border-t border-outline-variant" *ngIf="smsEnabled">
+        <label class="text-[11px] font-bold text-primary block">Target Phone Vector (E.164 Standard)</label>
+        <div class="flex gap-xs">
+          <input type="text" [(ngModel)]="userPhoneNumber" placeholder="+237600000000" class="flex-grow p-sm text-xs border rounded-lg bg-surface text-on-surface" />
+          <button (click)="simulateSmsPush()" class="p-sm bg-slate-100 hover:bg-slate-200 text-primary rounded-lg transition-colors material-symbols-outlined text-sm">
+            cell_tower
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,228 @@
+.system-shell {
+  --dash-blue: #2563eb;
+  --dash-blue-dark: #1d4ed8;
+  --dash-ink: #172033;
+  --dash-muted: #68758a;
+  --dash-line: #dce5f0;
+  --dash-card: #ffffff;
+  --dash-workspace: #eaf4ff;
+  color: var(--dash-ink);
+  background: var(--dash-workspace);
+}
+
+.system-shell [data-system-sidebar] {
+  border-color: #273148;
+  color: #d8e1ee;
+  background: linear-gradient(180deg, #171e2c 0%, #111827 100%);
+  box-shadow: 10px 0 28px rgba(25, 39, 64, .14);
+}
+
+.system-shell [data-system-sidebar] h2 {
+  color: #fff;
+}
+
+.system-shell [data-system-sidebar] p {
+  color: #7f8ba0;
+}
+
+.system-shell [data-system-sidebar] nav button {
+  color: #9da9bc;
+}
+
+.system-shell [data-system-sidebar] nav button:hover {
+  color: #fff;
+  background: rgba(255,255,255,.07);
+}
+
+.system-shell [data-system-sidebar] nav button.bg-primary {
+  color: #fff !important;
+  background: var(--dash-blue) !important;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, .28);
+}
+
+.system-shell [data-system-sidebar] > div:last-child {
+  border-color: rgba(255,255,255,.1);
+}
+
+.system-shell [data-system-sidebar] > div:last-child button {
+  border-color: rgba(255,255,255,.13);
+  color: #c4cedd;
+  background: rgba(255,255,255,.04);
+}
+
+.system-shell [data-system-workspace] {
+  background:
+    radial-gradient(circle at 92% 4%, rgba(255,255,255,.92), transparent 25%),
+    linear-gradient(135deg, #eef7ff 0%, #e4f0ff 52%, #f3f8ff 100%);
+}
+
+.system-shell .system-mobile-header {
+  border-color: var(--dash-line);
+  color: var(--dash-ink);
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(14px);
+}
+
+.system-shell :is(
+  .bg-surface,
+  .bg-surface-container-lowest,
+  .bg-white,
+  .dark\:bg-slate-900
+) {
+  border-color: var(--dash-line);
+  color: var(--dash-ink);
+  background-color: var(--dash-card);
+}
+
+.system-shell :is(
+  .bg-surface-alt,
+  .bg-surface-container-low,
+  .bg-surface-container-high,
+  .bg-slate-50,
+  .bg-slate-50\/50,
+  .bg-slate-100,
+  .bg-slate-100\/50,
+  .dark\:bg-slate-800,
+  .dark\:bg-slate-800\/40,
+  .dark\:bg-slate-800\/50,
+  .dark\:bg-slate-800\/60,
+  .dark\:bg-slate-950,
+  .dark\:bg-slate-950\/40
+) {
+  background-color: #f6f9fd;
+}
+
+.system-shell :is(
+  .border,
+  .border-border,
+  .border-outline,
+  .border-outline-variant,
+  .dark\:border-slate-700,
+  .dark\:border-slate-800
+) {
+  border-color: var(--dash-line);
+}
+
+.system-shell :is(
+  .text-primary,
+  .dark\:text-indigo-400,
+  .dark\:text-indigo-300
+) {
+  color: var(--dash-blue);
+}
+
+.system-shell :is(
+  .text-on-surface,
+  .text-slate-800,
+  .text-slate-700,
+  .dark\:text-slate-100,
+  .dark\:text-slate-200,
+  .dark\:text-slate-300
+) {
+  color: var(--dash-ink);
+}
+
+.system-shell :is(
+  .text-on-surface-muted,
+  .text-on-surface-variant,
+  .text-outline,
+  .text-slate-600,
+  .text-slate-500,
+  .text-slate-400,
+  .dark\:text-slate-400,
+  .dark\:text-slate-500
+) {
+  color: var(--dash-muted);
+}
+
+.system-shell :is(input, select, textarea) {
+  border-color: #d5dfeb !important;
+  color: var(--dash-ink) !important;
+  background-color: #fff !important;
+}
+
+.system-shell :is(input, textarea)::placeholder {
+  color: #9aa7b9;
+}
+
+.system-shell select option {
+  color: var(--dash-ink);
+  background: #fff;
+}
+
+.system-shell :is(input, select, textarea):focus {
+  border-color: var(--dash-blue) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .11) !important;
+}
+
+.system-shell .bg-primary {
+  color: #fff;
+  background-color: var(--dash-blue);
+}
+
+.system-shell .bg-primary\/5 {
+  background-color: rgba(37, 99, 235, .05);
+}
+
+.system-shell .bg-primary\/10 {
+  background-color: rgba(37, 99, 235, .1);
+}
+
+.system-shell main h1 {
+  color: var(--dash-ink);
+  letter-spacing: -.025em;
+}
+
+.system-shell main > * > :first-child h1,
+.system-shell main > * > :first-child h2 {
+  color: var(--dash-ink);
+}
+
+.system-shell table {
+  color: #344054;
+}
+
+.system-shell thead {
+  color: #667085;
+  background: #f7f9fc;
+}
+
+.system-shell tbody tr {
+  border-color: #e5ebf3;
+}
+
+.system-shell tbody tr:hover {
+  background-color: #f7faff !important;
+}
+
+.system-shell :is(.rounded-lg, .rounded-xl, .rounded-2xl).shadow-sm,
+.system-shell :is(.shadow-soft, .shadow-card, .shadow-xl) {
+  box-shadow: 0 12px 28px rgba(73, 101, 138, .09);
+}
+
+.system-shell .fixed.inset-0.bg-black\/40,
+.system-shell .fixed.inset-0.bg-black\/50 {
+  background: rgba(15, 23, 42, .42);
+  backdrop-filter: blur(4px);
+}
+
+.system-shell .hover\:bg-slate-50:hover,
+.system-shell .hover\:bg-slate-50\/50:hover,
+.system-shell .dark\:hover\:bg-slate-800:hover,
+.system-shell .dark\:hover\:bg-slate-800\/20:hover {
+  background-color: #f4f8fd;
+}
+
+.system-shell ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.system-shell ::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #bfcede;
+}
+
+.system-shell ::-webkit-scrollbar-track {
+  background: transparent;
+}

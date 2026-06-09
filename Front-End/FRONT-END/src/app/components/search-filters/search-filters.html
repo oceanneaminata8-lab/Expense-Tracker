@@ -1,0 +1,112 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary dark:text-indigo-400">Transaction Search Engine</h1>
+    <p class="text-on-surface-variant dark:text-slate-400 text-sm">Query your financial system ledger across multiple criteria fields instantly with zero remote processing delays.</p>
+  </div>
+
+  <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 p-md rounded-xl shadow-sm space-y-md">
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+      
+      <div class="space-y-xs">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Keyword Search</label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] absolute left-sm text-on-surface-variant">search</span>
+          <input type="text" [(ngModel)]="searchQuery" (input)="applyActiveFilters()" placeholder="Search description or TX ID..." 
+                 class="w-full text-xs pl-xl pr-sm py-sm rounded-lg border border-outline-variant dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary" />
+        </div>
+      </div>
+
+      <div class="space-y-xs">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Filter By Month</label>
+        <select [(ngModel)]="selectedMonth" (change)="applyActiveFilters()" 
+                class="w-full text-xs px-sm py-sm rounded-lg border border-outline-variant dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary">
+          <option value="All">All Historical Eras</option>
+          <option value="2026-05">May 2026</option>
+          <option value="2026-04">April 2026</option>
+          <option value="2026-03">March 2026</option>
+        </select>
+      </div>
+
+      <div class="space-y-xs">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Filter By Category</label>
+        <select [(ngModel)]="selectedCategory" (change)="applyActiveFilters()" 
+                class="w-full text-xs px-sm py-sm rounded-lg border border-outline-variant dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary">
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-end">
+      
+      <div class="space-y-xs">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Minimum Amount (CFA)</label>
+        <input type="number" [(ngModel)]="minAmount" (input)="applyActiveFilters()" placeholder="0" 
+               class="w-full text-xs px-sm py-sm rounded-lg border border-outline-variant dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary" />
+      </div>
+
+      <div class="space-y-xs">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Maximum Amount (CFA)</label>
+        <input type="number" [(ngModel)]="maxAmount" (input)="applyActiveFilters()" placeholder="No Limit" 
+               class="w-full text-xs px-sm py-sm rounded-lg border border-outline-variant dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary" />
+      </div>
+
+      <div>
+        <button (click)="clearAllFilters()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold py-sm rounded-lg transition-all flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[16px]">restart_alt</span> Reset Filters
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="space-y-sm">
+    <div class="flex items-center justify-between px-xs">
+      <h3 class="text-sm font-bold text-primary dark:text-indigo-400">Refined Ledger Extraction Stream</h3>
+      <span class="text-[11px] bg-indigo-50 dark:bg-indigo-950/50 text-primary dark:text-indigo-300 font-bold px-sm py-xs rounded-full">
+        {{ filteredTransactions.length }} Entries Found
+      </span>
+    </div>
+
+    <div *ngIf="filteredTransactions.length === 0" class="bg-surface-container-lowest dark:bg-slate-900 border border-dashed border-outline-variant dark:border-slate-800 p-xl rounded-xl text-center">
+      <span class="material-symbols-outlined text-4xl text-on-surface-variant opacity-40">filter_list_off</span>
+      <h4 class="font-bold text-sm text-slate-700 dark:text-slate-300 mt-xs">No Matching Ledger Subsets</h4>
+      <p class="text-xs text-on-surface-variant dark:text-slate-500 max-w-xs mx-auto mt-xs">Try adjusting your query inputs, expanding amount ranges, or selecting a broader month group profile parameter.</p>
+    </div>
+
+    <div *ngIf="filteredTransactions.length > 0" class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-outline-variant dark:border-slate-800 font-bold text-primary dark:text-indigo-400">
+              <th class="p-md">TX ID</th>
+              <th class="p-md">Date</th>
+              <th class="p-md">Description</th>
+              <th class="p-md">Category Group</th>
+              <th class="p-md text-right">Value Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant dark:divide-slate-800">
+            <tr *ngFor="let tx of filteredTransactions" class="hover:bg-slate-50/20 dark:hover:bg-slate-800/10">
+              <td class="p-md font-mono font-bold text-on-surface-variant dark:text-slate-400">{{ tx.id }}</td>
+              <td class="p-md font-mono text-slate-600 dark:text-slate-400">{{ tx.date }}</td>
+              <td class="p-md font-semibold text-slate-800 dark:text-slate-200">{{ tx.description }}</td>
+              <td class="p-md">
+                <span class="px-sm py-xs bg-slate-100 dark:bg-slate-800 rounded text-slate-700 dark:text-slate-300 font-medium">
+                  {{ tx.category }}
+                </span>
+              </td>
+              <td class="p-md text-right font-bold font-mono" [ngClass]="tx.type === 'Income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'">
+                {{ tx.type === 'Income' ? '+' : '-' }}{{ tx.amount | number }} CFA
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>

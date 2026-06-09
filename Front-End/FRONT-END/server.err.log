@@ -1,0 +1,66 @@
+[1m[33mNG02801: Angular detected that `HttpClient` is not configured to use `fetch` APIs. It's strongly recommended to enable `fetch` for applications that use Server-Side Rendering for better performance and compatibility. To enable `fetch`, add the `withFetch()` to the `provideHttpClient()` call at the root of the application.[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'onHome' does not exist on type 'LoginComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/login/login.html:3:49:
+[37m      3 │ ...tton" class="brand" (click)="[32monHome[37m.emit()" aria-label="Return t...
+        ╵                                 [32m~~~~~~[0m
+
+  Error occurs in the template of component LoginComponent.
+
+    src/app/components/login/login.ts:10:15:
+[37m      10 │   templateUrl: [32m'./login.html'[37m,
+         ╵                [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'useDemoAccount' does not exist on type 'LoginComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/login/login.html:95:55:
+[37m      95 │ ...button type="button" class="demo-link" (click)="[32museDemoAccount[37m()">
+         ╵                                                    [32m~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component LoginComponent.
+
+    src/app/components/login/login.ts:10:15:
+[37m      10 │   templateUrl: [32m'./login.html'[37m,
+         ╵                [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'onHome' does not exist on type 'RegisterComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/register/register.html:3:49:
+[37m      3 │ ...tton" class="brand" (click)="[32monHome[37m.emit()" aria-label="Return t...
+        ╵                                 [32m~~~~~~[0m
+
+  Error occurs in the template of component RegisterComponent.
+
+    src/app/components/register/register.ts:12:15:
+[37m      12 │   templateUrl: [32m'./register.html'[37m,
+         ╵                [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1m@use rules must be written before any other rules.
+  ╷
+5 │ @use './app/components/auth-theme';
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ╵
+  src\styles.scss 5:1  root stylesheet[0m [1m[35m[plugin angular-sass][0m
+
+    angular:styles/global:styles:1:8:
+[37m      1 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2451: Cannot redeclare block-scoped variable 'environment'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/environments/environment.prod.ts:2:13:
+[37m      2 │ export const [32menvironment[37m = {
+        ╵              [32m~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2451: Cannot redeclare block-scoped variable 'environment'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/environments/environment.prod.ts:6:13:
+[37m      6 │ export const [32menvironment[37m = {
+        ╵              [32m~~~~~~~~~~~[0m
+
+[39m[22m

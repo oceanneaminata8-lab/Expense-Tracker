@@ -1,0 +1,134 @@
+<main class="auth-page">
+  <section class="auth-visual" aria-label="FinTrack financial overview">
+    <button type="button" class="brand" (click)="onHome.emit()" aria-label="Return to home">
+      <span class="brand-mark material-symbols-outlined">account_balance_wallet</span>
+      <span>FinTrack Pro</span>
+    </button>
+
+    <div class="finance-art" aria-hidden="true">
+      <div class="art-glow"></div>
+      <div class="coin coin-one">$</div>
+      <div class="coin coin-two">+</div>
+      <div class="chart-card">
+        <div class="chart-top">
+          <span class="material-symbols-outlined">monitoring</span>
+          <span>Growth</span>
+        </div>
+        <div class="chart-bars">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="phone-speaker"></div>
+        <span class="material-symbols-outlined wallet-icon">account_balance_wallet</span>
+        <p>Smart money starts here</p>
+        <strong>+18.4%</strong>
+        <div class="mini-line"></div>
+      </div>
+      <div class="trend-arrow material-symbols-outlined">trending_up</div>
+    </div>
+
+    <div class="visual-copy">
+      <p>START YOUR FINANCIAL JOURNEY</p>
+      <h1>Small steps.<br>Stronger future.</h1>
+      <span>Create your account and turn everyday choices into progress.</span>
+    </div>
+  </section>
+
+  <section class="auth-panel register-panel">
+    <div class="auth-form-wrap">
+      <div class="auth-heading">
+        <span class="eyebrow">JOIN FINTRACK</span>
+        <h2>REGISTER</h2>
+        <p>Create your free account in less than a minute.</p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="auth-alert error" role="alert">{{ errorMessage }}</div>
+      }
+      @if (successMessage) {
+        <div class="auth-alert success" role="status">{{ successMessage }}</div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form compact">
+        <div class="field">
+          <label for="register-name">Full name</label>
+          <div class="field-control">
+            <span class="material-symbols-outlined">person</span>
+            <input id="register-name" formControlName="fullName" type="text" autocomplete="name" placeholder="Your full name">
+          </div>
+          @if (registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid) {
+            <small>Enter at least 2 characters.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="register-email">Email</label>
+          <div class="field-control">
+            <span class="material-symbols-outlined">mail</span>
+            <input id="register-email" formControlName="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+            <small>Enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="register-password">Password</label>
+            <div class="field-control">
+              <span class="material-symbols-outlined">lock</span>
+              <input id="register-password" formControlName="password" type="password" autocomplete="new-password" placeholder="8+ characters">
+            </div>
+            @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+              <small>Use at least 8 characters.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Confirm password</label>
+            <div class="field-control">
+              <span class="material-symbols-outlined">verified_user</span>
+              <input id="confirm-password" formControlName="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat password">
+            </div>
+            @if (registerForm.get('confirmPassword')?.touched && registerForm.hasError('mismatch')) {
+              <small>Passwords do not match.</small>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="currency">Preferred currency</label>
+          <div class="field-control">
+            <span class="material-symbols-outlined">payments</span>
+            <select id="currency" formControlName="currency">
+              <option value="USD">USD - US Dollar</option>
+              <option value="EUR">EUR - Euro</option>
+              <option value="GBP">GBP - British Pound</option>
+              <option value="JPY">JPY - Japanese Yen</option>
+              <option value="CHF">CHF - Swiss Franc</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="terms">
+          <input id="terms" formControlName="terms" type="checkbox">
+          <span>I agree to the <button type="button">Terms</button> and <button type="button">Privacy Policy</button>.</span>
+        </label>
+        @if (registerForm.get('terms')?.touched && registerForm.get('terms')?.invalid) {
+          <small class="standalone-error">You must accept the terms to continue.</small>
+        }
+
+        <button class="auth-submit" type="submit" [disabled]="isLoading">
+          <span>{{ isLoading ? 'CREATING ACCOUNT...' : 'REGISTER' }}</span>
+          <span class="material-symbols-outlined">{{ isLoading ? 'progress_activity' : 'arrow_forward' }}</span>
+        </button>
+
+        <p class="switch-copy">
+          Already registered?
+          <button type="button" (click)="onNavigate.emit()">Login here</button>
+        </p>
+      </form>
+    </div>
+  </section>
+</main>

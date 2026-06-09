@@ -1,0 +1,91 @@
+<div class="welcome-page">
+  <section class="welcome-hero">
+    <div class="welcome-backdrop" aria-hidden="true"></div>
+    <div class="welcome-overlay" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <nav class="welcome-nav">
+      <div class="flex items-center gap-sm">
+        <div class="welcome-logo">
+          <span class="material-symbols-outlined">payments</span>
+        </div>
+        <h1 class="text-xl font-bold text-white">FinTrack Pro</h1>
+      </div>
+      <div class="flex items-center gap-md">
+        <button (click)="navigate('login')" class="welcome-login">Log In</button>
+        <button (click)="navigate('register')" class="welcome-start">Get Started</button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="welcome-content">
+      <span class="welcome-badge">Simplifying Finance for Everyone</span>
+      <h2>Take Control of Your <span>Financial Future</span></h2>
+      <p>
+        Track expenses, understand your money, and build toward every goal with one clear financial workspace.
+      </p>
+      <div class="welcome-actions">
+        <button (click)="navigate('register')" class="primary-action">
+          Start Free Trial <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+        <button type="button" (click)="viewDemo()" [disabled]="isDemoLoading" class="demo-action">
+          @if (isDemoLoading) {
+            <span class="material-symbols-outlined animate-spin">progress_activity</span>
+            Opening Demo...
+          } @else {
+            <span class="material-symbols-outlined">play_circle</span>
+            View Demo
+          }
+        </button>
+      </div>
+      @if (demoError) {
+        <p class="welcome-error" role="alert">{{ demoError }}</p>
+      }
+      <div class="welcome-proof">
+        <span><strong>10K+</strong> active users</span>
+        <span><strong>4.9/5</strong> customer rating</span>
+        <span><strong>100%</strong> secure tracking</span>
+      </div>
+    </header>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-surface py-xl px-md">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-xl">
+        <h3 class="text-3xl font-bold text-on-surface mb-sm">Everything you need to succeed</h3>
+        <p class="text-on-surface-muted">Powerful features to help you master your money.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-lg">
+        @for (feature of features; track feature.title) {
+          <div class="p-lg bg-surface-alt border border-border rounded-xl hover:shadow-card transition-shadow">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-md">
+              <span class="material-symbols-outlined text-[32px]">{{ feature.icon }}</span>
+            </div>
+            <h4 class="text-xl font-bold text-on-surface mb-sm">{{ feature.title }}</h4>
+            <p class="text-on-surface-muted">{{ feature.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-surface-alt border-t border-border py-xl px-md mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+      <div class="flex items-center gap-sm">
+        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+        </div>
+        <span class="text-lg font-bold text-on-surface">FinTrack Pro</span>
+      </div>
+      <p class="text-on-surface-muted text-sm">&copy; 2026 FinTrack Pro. All rights reserved.</p>
+      <div class="flex gap-lg">
+        <a href="#" class="text-on-surface-muted hover:text-primary text-sm">Privacy</a>
+        <a href="#" class="text-on-surface-muted hover:text-primary text-sm">Terms</a>
+        <a href="#" class="text-on-surface-muted hover:text-primary text-sm">Support</a>
+      </div>
+    </div>
+  </footer>
+</div>

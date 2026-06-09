@@ -1,0 +1,79 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary">Global Currency Engine</h1>
+    <p class="text-on-surface-variant text-sm">Toggle global presentation views between local African currency vectors and primary international denominations.</p>
+  </div>
+
+  <div class="bg-surface-container-lowest p-md border border-outline-variant rounded-xl shadow-sm space-y-md">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+      <div class="space-y-[2px]">
+        <h3 class="text-base font-bold text-primary">Active Display Denomination</h3>
+        <p class="text-xs text-on-surface-variant">Switching here automatically re-calculates all visual data points instantly.</p>
+      </div>
+
+      <div class="flex bg-slate-100 p-xs rounded-xl border border-outline-variant">
+        <button (click)="selectedCurrency = 'FCFA'" 
+                [ngClass]="selectedCurrency === 'FCFA' ? 'bg-primary text-white shadow-sm' : 'text-on-surface-variant hover:text-black'"
+                class="px-md py-sm rounded-lg font-bold text-xs transition-all">
+          FCFA (CFA)
+        </button>
+        <button (click)="selectedCurrency = 'USD'" 
+                [ngClass]="selectedCurrency === 'USD' ? 'bg-primary text-white shadow-sm' : 'text-on-surface-variant hover:text-black'"
+                class="px-md py-sm rounded-lg font-bold text-xs transition-all">
+          USD ($)
+        </button>
+        <button (click)="selectedCurrency = 'EUR'" 
+                [ngClass]="selectedCurrency === 'EUR' ? 'bg-primary text-white shadow-sm' : 'text-on-surface-variant hover:text-black'"
+                class="px-md py-sm rounded-lg font-bold text-xs transition-all">
+          EUR (€)
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm pt-sm border-t border-outline-variant text-xs">
+      <div class="p-sm bg-slate-50 border rounded-lg text-center">
+        <span class="text-outline block font-medium">Base Benchmark Reference</span>
+        <b class="text-primary text-sm">1.00 FCFA</b>
+      </div>
+      <div class="p-sm bg-slate-50 border rounded-lg text-center">
+        <span class="text-outline block font-medium">USD Dollar Exchange Scalar</span>
+        <b class="text-primary text-sm">$ {{ exchangeRates['USD'] }}</b>
+      </div>
+      <div class="p-sm bg-slate-50 border rounded-lg text-center">
+        <span class="text-outline block font-medium">Euro Zone Exchange Scalar</span>
+        <b class="text-primary text-sm">€ {{ exchangeRates['EUR'] }}</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-sm">
+    <h3 class="text-sm font-bold text-primary px-xs">Dynamic Ledger Conversion Review</h3>
+    
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-outline-variant text-primary font-bold">
+            <th class="p-md">Transaction Description</th>
+            <th class="p-md">Standard Group</th>
+            <th class="p-md text-right">Native Base Amount</th>
+            <th class="p-md text-right bg-primary/5 text-primary">Converted Workspace Display Value</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant">
+          <tr *ngFor="let exp of mockExpenses" class="hover:bg-slate-50/50 transition-colors">
+            <td class="p-md font-medium text-primary">{{ exp.title }}</td>
+            <td class="p-md"><span class="px-xs py-[2px] bg-slate-100 rounded text-slate-700 font-semibold text-[10px]">{{ exp.category }}</span></td>
+            <td class="p-md text-right font-mono text-on-surface-variant">{{ exp.baseAmountFCFA | number }} FCFA</td>
+            <td class="p-md text-right font-bold text-primary bg-primary/5 font-mono text-sm">
+              {{ selectedCurrency === 'FCFA' ? '' : getCurrencySymbol() }} 
+              {{ convertAmount(exp.baseAmountFCFA) | number: (selectedCurrency === 'FCFA' ? '1.0-0' : '1.2-2') }} 
+              {{ selectedCurrency === 'FCFA' ? 'FCFA' : '' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

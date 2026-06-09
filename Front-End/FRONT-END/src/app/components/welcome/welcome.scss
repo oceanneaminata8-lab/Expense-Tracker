@@ -1,0 +1,235 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.welcome-page {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.welcome-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  background: #031827;
+}
+
+.welcome-backdrop,
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.welcome-backdrop {
+  background-image: url('/finance-growth-background.png');
+  background-size: cover;
+  background-position: center 58%;
+  transform: scale(1.015);
+}
+
+.welcome-overlay {
+  background:
+    linear-gradient(90deg, rgba(2, 17, 29, .94) 0%, rgba(3, 28, 46, .79) 42%, rgba(1, 24, 43, .25) 72%, rgba(1, 15, 28, .2) 100%),
+    linear-gradient(0deg, rgba(0, 18, 32, .62) 0%, transparent 45%);
+}
+
+.welcome-nav {
+  position: relative;
+  z-index: 3;
+  min-height: 82px;
+  padding: 16px clamp(22px, 5vw, 78px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+  background: rgba(2, 18, 31, .24);
+  backdrop-filter: blur(12px);
+}
+
+.welcome-logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 12px;
+  background: rgba(12, 211, 238, .17);
+  color: #2de7fa;
+}
+
+.welcome-login {
+  color: rgba(255,255,255,.85);
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+.welcome-login:hover {
+  color: #2de7fa;
+}
+
+.welcome-start,
+.primary-action {
+  color: #031827;
+  background: #28e5ef;
+  font-weight: 900;
+  box-shadow: 0 14px 35px rgba(20, 220, 239, .24);
+}
+
+.welcome-start {
+  padding: 10px 20px;
+  border-radius: 999px;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: min(720px, 90%);
+  margin: auto 0;
+  padding: 76px clamp(22px, 7vw, 110px) 88px;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  padding: 7px 13px;
+  border: 1px solid rgba(45, 231, 250, .35);
+  border-radius: 999px;
+  color: #6debf7;
+  background: rgba(19, 201, 222, .12);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.welcome-content h2 {
+  max-width: 680px;
+  margin: 22px 0 18px;
+  font-size: clamp(48px, 6.2vw, 88px);
+  line-height: .96;
+  letter-spacing: -.055em;
+  font-weight: 900;
+  text-shadow: 0 12px 36px rgba(0,0,0,.34);
+}
+
+.welcome-content h2 span {
+  color: #2de7fa;
+}
+
+.welcome-content > p {
+  max-width: 590px;
+  color: rgba(255,255,255,.75);
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.65;
+}
+
+.welcome-actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primary-action,
+.demo-action {
+  min-height: 56px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 10px;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.primary-action:hover,
+.demo-action:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.demo-action {
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  background: rgba(255,255,255,.11);
+  backdrop-filter: blur(10px);
+  font-weight: 800;
+}
+
+.demo-action:disabled {
+  opacity: .6;
+}
+
+.welcome-error {
+  margin-top: 14px;
+  color: #ffb2b2 !important;
+  font-size: 14px !important;
+}
+
+.welcome-proof {
+  margin-top: 58px;
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.62);
+  font-size: 13px;
+}
+
+.welcome-proof strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #fff;
+  font-size: 18px;
+}
+
+@media (max-width: 680px) {
+  .welcome-nav {
+    min-height: 72px;
+    padding: 13px 18px;
+  }
+
+  .welcome-nav h1 {
+    display: none;
+  }
+
+  .welcome-login {
+    font-size: 14px;
+  }
+
+  .welcome-start {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .welcome-backdrop {
+    background-position: 63% center;
+  }
+
+  .welcome-overlay {
+    background: linear-gradient(90deg, rgba(2, 17, 29, .94), rgba(3, 27, 45, .65));
+  }
+
+  .welcome-content {
+    width: 100%;
+    padding: 62px 22px 58px;
+  }
+
+  .welcome-content h2 {
+    font-size: clamp(45px, 14vw, 64px);
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+  }
+
+  .primary-action,
+  .demo-action {
+    width: 100%;
+  }
+
+  .welcome-proof {
+    gap: 18px;
+  }
+}

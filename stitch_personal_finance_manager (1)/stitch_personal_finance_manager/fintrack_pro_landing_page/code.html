@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinTrack Pro - Master Your Wealth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#111c2d",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#d8e3fb",
+                    "tertiary-fixed": "#ffdad7",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "outline-variant": "#c5c6cd",
+                    "surface-tint": "#545f73",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary-fixed": "#410004",
+                    "on-surface": "#191c1e",
+                    "on-background": "#191c1e",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-primary": "#bcc7de",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary-container": "#8590a6",
+                    "on-primary": "#ffffff",
+                    "secondary": "#006c49",
+                    "on-tertiary-container": "#ff5250",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "background": "#f7f9fb",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "on-secondary-container": "#00714d",
+                    "on-surface-variant": "#45474c",
+                    "surface": "#f7f9fb",
+                    "primary-container": "#1e293b",
+                    "primary": "#091426",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002113",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#75777d",
+                    "tertiary-container": "#5a0008",
+                    "tertiary": "#330002",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "primary-fixed-dim": "#bcc7de",
+                    "surface-container": "#eceef0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "lg": "40px",
+                    "container-max": "1280px",
+                    "base": "8px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-40 bg-surface border-b border-outline-variant flex justify-between items-center px-lg h-16 w-full">
+<div class="flex items-center gap-md">
+<span class="font-h3 text-h3 font-semibold text-primary">FinTrack</span>
+<div class="hidden md:flex gap-md ml-xl">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary py-xs" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-xs" href="#">Features</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-xs" href="#">Pricing</a>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="hidden lg:flex items-center bg-surface-container-low px-sm py-xs rounded-lg focus-within:ring-2 focus-within:ring-primary border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search markets..." type="text"/>
+</div>
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-outline-variant ml-xs" data-alt="A professional headshot of a financial advisor in a light-filled modern office environment. The person is wearing a crisp white shirt and a navy blue blazer, looking confident and approachable. The lighting is bright and natural, emphasizing a high-key light-mode aesthetic with soft blue and gray undertones that match the corporate financial brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-hEM6LnK-13Q5L03KJ1_pGxV8U2S0PNv7vqCoGt1pi_Yl43CdSXsN8aMiWpIhjwqua0eG8qD0kLAY5QYzJzJVZrn0puCCzeCphdjeC2R4B-xh2bFrkaXA6UYRNv4I6LL7NzUAb3hwokCBwG046WH5zn7ukkQScGrsg4K3mbBA49D1Je3--U1PIqaEaGWwjpDqEQ55QQR9x-2ZmV45Tj3M534DCBvfUFT7r34NrtVR2C_ChKBp0_In5tSOKR9rr1G1Mjb-6L06WvM"/>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-lg">
+<!-- Hero Section -->
+<section class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="lg:col-span-6 space-y-md">
+<span class="inline-block px-sm py-xs bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-full">
+                    NEW: AI-POWERED PORTFOLIO REBALANCING
+                </span>
+<h1 class="font-display text-display text-primary max-w-xl">
+                    Master Your Wealth with Surgical Precision.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    The premium financial command center designed for high-net-worth individuals and meticulous planners. Track every cent, automate every insight.
+                </p>
+<div class="flex gap-sm pt-base">
+<button class="px-md py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-150">
+                        Get Started
+                    </button>
+<button class="px-md py-sm border border-outline text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container-low transition-colors">
+                        View Demo
+                    </button>
+</div>
+<div class="flex items-center gap-sm pt-md">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Close up face of a satisfied young professional man in a clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFGmMmJOZWrhSL4zKl2d5H6Uh1mpZDnQMRrptilzHeKWI1JkxaYGKlgbKk_s09DAbtJx-wxk-MVvsd15FHVcFs-KJcDZZe-7pDn1aL3fpfyh9np9JwNvclFTU1oNvHaOO1QsMe8kCVQUS46nQbJSdXHSqBiB0kbvAonAsAq1vHfoHIH_5nXZWVRXYFfJS9oLX67lGGokBkdU-S9jogz_hJqeQS3e8DE4BJh_UirtC8vguVpj7VxtpggDx-hkhCMNDs-wvec69uE4"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Close up face of a smiling professional woman in high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg-6sxQVAjxON2Ibd0BK3Lq7kwDGJW4ybiKkXKcrTIpEzbQ0-aEHe1OJrYkjhdyrEuQtUrvGrNRmYnTalnbfCWNHeDEHueYGe6JPBJ0hYDYr6DM9s7zT7-69aPF8PcEYtX8YSYhTfLrkkCxI7pcPkSVJQET7j4CTCHjbQsFCjOZscyGKFyZ2LFE4tkPteY_APHUAiAd9tIEyskJk43lupr_lsLUoSHbKwTVV0KfzsBrQDMxSVOiRr6bEX_xPJyt5cm1Mq2oMVJF9I"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Close up face of a middle-aged professional man looking satisfied." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABISi9Bkoj9BySldiKUciR23PG4UMs4h2NDgycA75PfidCsRfosoABchzg_kWFyoOvsepYWOBdrqb47tmMTfsBK0iK6TssbJjQby93WDoRLlCES-_dd-zv-nlLawUK96lnqp4np9CfxmzoGDq2Szyd1YGyFKeJERtBr9jni72qEz6J29C0I3lSjLx-UMv0vkeFYA3MAbhRVwxU-it0kahCwUAgOp8WVkm00q1FIZ5gvhDq3HrU5ncrtnwRUU3srWGlrX9kDClxAkE"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Trusted by 50,000+ investors globally</span>
+</div>
+</div>
+<div class="lg:col-span-6 relative">
+<div class="bg-white rounded-xl shadow-lg border border-outline-variant overflow-hidden">
+<img alt="Financial Analytics Dashboard" class="w-full h-auto" data-alt="A clean, high-fidelity user interface of a financial dashboard displayed on a modern screen. The UI features elegant line graphs showing upward growth in Success Green, organized data cards with navy blue typography, and a minimalist white background. The composition is angled to show depth and professional clarity, reflecting a premium fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClWSBhLcSqFUD2FJuvDxJOufRRL15MNwd7_uf1aDaGiW67U_ebMyegTAf2GOvdyxObvKV1SB9Bww6-6A-Lw6QhuZUx8HJhPWSgfMIx6qpidi187jdW05XwApFP8WxAJsmQK6ReoWceT0I5eusKOwMq903x6ZZy8Tu4RWp9kOwdGN5ENt03uhyHg_PG3Om058i6SmPNqOfNdgWgL76MPUe3advI8RypAD5yTAbJ3KRw7AztXowZSWhFiBHEWIblgFcFQF28Ag4paBY"/>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -bottom-6 -left-6 bg-secondary-fixed p-md rounded-xl shadow-md border border-outline-variant hidden md:block">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-secondary-fixed">trending_up</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed">Savings Rate</p>
+<p class="font-h3 text-h3 text-on-secondary-fixed">+24.5%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-xl">
+<div class="text-center mb-xl">
+<h2 class="font-h1 text-h1 text-primary">Unrivaled Financial Control</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Built for clarity. Engineered for performance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Feature 1: Real-time Analytics -->
+<div class="md:col-span-8 bg-white p-md rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between h-[400px]">
+<div>
+<span class="material-symbols-outlined text-primary text-[32px]">insights</span>
+<h3 class="font-h2 text-h2 text-primary mt-sm">Real-time Analytics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-md">Get instant visibility into your net worth. Our engine updates live as markets move and transactions clear.</p>
+</div>
+<div class="mt-md h-40 bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant relative">
+<img class="w-full h-full object-cover opacity-50" data-alt="A sophisticated data visualization showing complex financial trends and histograms. The color palette consists of deep blues and vibrant greens against a light gray background, suggesting high-end technological precision and clarity in financial reporting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90DNJfBh1f-5AHbfqRvCScDB8Md30qPmKIt07vfxGMlO5hV5y6jw2qlH7O7jHjThYimC7tlfQMa8uCyTRvhAC1b7A7qmksvXx5jtsrpnrfX3sdm6pEm0L23dfo_Q4QHTJvzc8eSAkGgzpn5sakglyMDipuCBoJtAL1gh6DyGUu7KB_jPirKTgE4O_Nab9xfBu79PD2_OmiBtM4vawVEBy09DaMuPOsjE4vh1YXOA1BldpaJ1eKknAmB5tp_s6EgiEZLLTxv3k7OM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white to-transparent"></div>
+</div>
+</div>
+<!-- Feature 2: Expense Tracking -->
+<div class="md:col-span-4 bg-primary p-md rounded-xl shadow-sm border border-primary-container flex flex-col text-on-primary h-[400px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[32px]">receipt_long</span>
+<h3 class="font-h2 text-h2 text-white mt-sm">Automated Tracking</h3>
+<p class="font-body-md text-body-md text-on-primary-container mt-xs">Connect over 10,000+ institutions. We categorize every expense with 99.9% accuracy using proprietary AI.</p>
+<div class="mt-auto space-y-sm">
+<div class="bg-primary-container p-sm rounded-lg flex justify-between items-center border border-on-primary-fixed-variant">
+<span class="font-label-md text-label-md">Dining Out</span>
+<span class="font-label-md text-label-md text-secondary-fixed-dim">-$42.00</span>
+</div>
+<div class="bg-primary-container p-sm rounded-lg flex justify-between items-center border border-on-primary-fixed-variant">
+<span class="font-label-md text-label-md">Subscription</span>
+<span class="font-label-md text-label-md text-secondary-fixed-dim">-$12.99</span>
+</div>
+</div>
+</div>
+<!-- Feature 3: Savings Goals -->
+<div class="md:col-span-5 bg-secondary-fixed p-md rounded-xl shadow-sm border border-outline-variant h-[350px] flex flex-col">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[32px]">flag</span>
+<h3 class="font-h2 text-h2 text-on-secondary-fixed mt-sm">Savings Visualizer</h3>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant mt-xs">Watch your dreams materialize. Interactive progress bars keep you motivated toward your next milestone.</p>
+<div class="mt-auto">
+<div class="flex justify-between mb-xs">
+<span class="font-label-sm text-label-sm text-on-secondary-fixed">New Home Fund</span>
+<span class="font-label-sm text-label-sm text-on-secondary-fixed">85%</span>
+</div>
+<div class="w-full bg-on-secondary-fixed/10 h-3 rounded-full overflow-hidden">
+<div class="bg-on-secondary-fixed h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+<!-- Feature 4: Security -->
+<div class="md:col-span-7 bg-white p-md rounded-xl shadow-sm border border-outline-variant h-[350px] flex gap-md items-center">
+<div class="flex-1">
+<span class="material-symbols-outlined text-primary text-[32px]">shield</span>
+<h3 class="font-h2 text-h2 text-primary mt-sm">Bank-Grade Security</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">256-bit encryption. SOC2 Type II compliant. Your data is your business; we just make sure it's protected.</p>
+</div>
+<div class="hidden sm:block w-40 h-40 bg-surface-container-low rounded-full border-4 border-dashed border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[48px]">lock</span>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-xl bg-surface-container-low rounded-xl px-md my-xl border border-outline-variant">
+<div class="text-center mb-xl">
+<h2 class="font-h1 text-h1 text-primary">Simple. Powerful. Seamless.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Take control of your finances in three easy steps.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl relative">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center px-md">
+<div class="w-16 h-16 bg-white rounded-full shadow-sm border border-outline-variant flex items-center justify-center mb-md relative z-10">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<div class="absolute -top-2 -right-2 bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center font-label-sm text-label-sm">1</div>
+</div>
+<h4 class="font-h3 text-h3 text-primary">Connect Accounts</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Securely link your banks, credit cards, and investment portfolios in seconds.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center px-md">
+<div class="w-16 h-16 bg-white rounded-full shadow-sm border border-outline-variant flex items-center justify-center mb-md relative z-10">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<div class="absolute -top-2 -right-2 bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center font-label-sm text-label-sm">2</div>
+</div>
+<h4 class="font-h3 text-h3 text-primary">AI Processing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Our system automatically cleans, categorizes, and analyzes your entire history.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center px-md">
+<div class="w-16 h-16 bg-white rounded-full shadow-sm border border-outline-variant flex items-center justify-center mb-md relative z-10">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+<div class="absolute -top-2 -right-2 bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center font-label-sm text-label-sm">3</div>
+</div>
+<h4 class="font-h3 text-h3 text-primary">Optimize Wealth</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Receive tailored insights to cut waste and accelerate your path to financial freedom.</p>
+</div>
+<!-- Connector lines for desktop -->
+<div class="hidden md:block absolute top-8 left-1/4 right-1/4 h-[2px] border-t-2 border-dashed border-outline-variant -z-0"></div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-xl mb-xl">
+<div class="bg-primary-container rounded-2xl p-xl flex flex-col md:flex-row items-center justify-between gap-xl relative overflow-hidden">
+<!-- Background texture simulation -->
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary-fixed/5 to-transparent"></div>
+<div class="relative z-10 text-center md:text-left">
+<h2 class="font-display text-display text-white">Ready to take command?</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mt-sm max-w-lg">Join thousands of high-performers who have elevated their wealth management with FinTrack Pro.</p>
+<div class="flex flex-col sm:flex-row gap-sm mt-md justify-center md:justify-start">
+<button class="px-xl py-sm bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md rounded-lg shadow-sm hover:scale-[1.02] active:scale-95 transition-all">
+                            Register Now
+                        </button>
+<button class="px-xl py-sm border border-on-primary-fixed-variant text-white font-label-md text-label-md rounded-lg hover:bg-white/10 transition-all">
+                            Talk to Support
+                        </button>
+</div>
+</div>
+<div class="relative z-10">
+<div class="bg-white/10 backdrop-blur-md p-md rounded-xl border border-white/20">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-white">Rated 4.9/5 by FinTech Insider</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-white text-center">
+<p class="font-h2 text-h2">$2B+</p>
+<p class="font-label-sm text-label-sm text-on-primary-container">Assets Tracked</p>
+</div>
+<div class="w-px h-10 bg-white/20"></div>
+<div class="text-white text-center">
+<p class="font-h2 text-h2">100%</p>
+<p class="font-label-sm text-label-sm text-on-primary-container">Data Privacy</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white border-t border-outline-variant py-xl">
+<div class="max-w-[1280px] mx-auto px-lg grid grid-cols-1 md:grid-cols-4 gap-xl">
+<div class="col-span-1">
+<span class="font-h3 text-h3 font-bold text-primary">FinTrack Pro</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-md">The modern standard for wealth management and financial precision.</p>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-md">Product</h5>
+<ul class="space-y-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" href="#">Features</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" href="#">Integrations</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-md">Company</h5>
+<ul class="space-y-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" href="#">About Us</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" href="#">Security</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" href="#">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-md">Newsletter</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-sm">Get monthly wealth optimization tips.</p>
+<div class="flex gap-xs">
+<input class="bg-surface-container-low border border-outline-variant rounded-lg px-sm py-xs text-body-sm w-full focus:ring-primary focus:border-primary" placeholder="Email" type="email"/>
+<button class="bg-primary text-white p-xs rounded-lg">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto px-lg mt-xl pt-md border-t border-outline-variant flex justify-between items-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 FinTrack Pro. All rights reserved.</p>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">chat</span>
+</div>
+</div>
+</footer>
+</body></html>

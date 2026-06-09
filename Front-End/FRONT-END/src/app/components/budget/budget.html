@@ -1,0 +1,90 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full relative">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary">Monthly Budget Planning</h1>
+    <p class="text-on-surface-variant text-sm">Assign strict monetary caps per category cluster and control risk parameters.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+    <div *ngFor="let plan of budgets" class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between space-y-md">
+      
+      <div class="flex justify-between items-start">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-md">{{ plan.icon }}</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-primary text-base">{{ plan.category }} Budget</h3>
+            <p class="text-xs text-on-surface-variant">Limit Cap: <span class="font-semibold text-primary">{{ plan.limitAmount }} FCFA</span></p>
+          </div>
+        </div>
+        
+        <button (click)="openEditBudget(plan)" class="text-outline hover:text-primary transition-colors flex">
+          <span class="material-symbols-outlined text-md">edit_note</span>
+        </button>
+      </div>
+
+      <div>
+        @if (plan.spentAmount > plan.limitAmount) {
+          <div class="mb-sm p-xs bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs font-semibold flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]">warning</span> Alert: Exceeded by {{ plan.spentAmount - plan.limitAmount }} FCFA!
+          </div>
+        } @else if (plan.spentAmount === plan.limitAmount) {
+          <div class="mb-sm p-xs bg-orange-50 text-orange-700 border border-orange-200 rounded-lg text-xs font-semibold flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]">error</span> Maximum budget limit reached!
+          </div>
+        } @else if ((plan.spentAmount / plan.limitAmount) >= 0.85) {
+          <div class="mb-sm p-xs bg-yellow-50 text-yellow-800 border border-yellow-200 rounded-lg text-xs font-semibold flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]">notifications_active</span> Warning: Over 85% burn rate reached.
+          </div>
+        }
+
+        <div class="flex justify-between text-xs font-medium text-on-surface-variant mb-xs">
+          <span>Spent: <strong class="text-on-surface">{{ plan.spentAmount }} FCFA</strong></span>
+          <span>Remaining: 
+            <strong [ngClass]="(plan.limitAmount - plan.spentAmount) >= 0 ? 'text-emerald-600' : 'text-red-600'">
+              {{ plan.limitAmount - plan.spentAmount }} FCFA
+            </strong>
+          </span>
+        </div>
+
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div class="h-2.5 rounded-full transition-all duration-500" 
+               [style.width.%]="getBurnRate(plan.spentAmount, plan.limitAmount)"
+               [ngClass]="{
+                 'bg-emerald-500': getBurnRate(plan.spentAmount, plan.limitAmount) < 85,
+                 'bg-yellow-500': getBurnRate(plan.spentAmount, plan.limitAmount) >= 85 && getBurnRate(plan.spentAmount, plan.limitAmount) < 100,
+                 'bg-red-600': plan.spentAmount > plan.limitAmount
+               }">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  @if (showEditModal) {
+    <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-md">
+      <div class="bg-white w-full max-w-sm rounded-xl shadow-xl overflow-hidden p-md space-y-md border border-outline-variant">
+        <div class="flex justify-between items-center border-b pb-xs">
+          <h3 class="text-base font-bold text-primary">Adjust {{ selectedBudget?.category }} Cap Allocation</h3>
+          <button (click)="$event.stopPropagation(); showEditModal = false" class="material-symbols-outlined text-outline hover:text-black">close</button>
+        </div>
+
+        <div class="space-y-xs">
+          <label class="text-xs font-bold text-primary block">Maximum Allowance Cap (FCFA)</label>
+          <input type="number" [(ngModel)]="newLimit" class="w-full p-sm border rounded-lg bg-surface text-on-surface text-sm"/>
+          <p class="text-[11px] text-on-surface-variant leading-tight">Changing this parameter immediately updates outstanding financial warning triggers across your account.</p>
+        </div>
+
+        <div class="flex justify-end gap-sm pt-xs border-t">
+          <button (click)="showEditModal = false" class="px-md py-xs border rounded-lg text-xs font-semibold hover:bg-slate-50">Cancel</button>
+          <button (click)="saveBudgetLimit()" class="px-md py-xs bg-primary text-white rounded-lg text-xs font-semibold hover:opacity-90">
+            Save Target Cap
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

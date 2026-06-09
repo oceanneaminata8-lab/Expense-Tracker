@@ -1,0 +1,74 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary">Data Exportation Desk</h1>
+    <p class="text-on-surface-variant text-sm">Download your compiled financial ledger indexes into portable, secure accounting structures completely client-side.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+    
+    <div (click)="exportToCSV()" class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm hover:border-slate-400 cursor-pointer transition-all flex items-center gap-md group">
+      <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-700 shrink-0 group-hover:bg-slate-200 transition-colors">
+        <span class="material-symbols-outlined text-2xl">csv</span>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary text-sm">Export raw data as CSV</h3>
+        <p class="text-[11px] text-on-surface-variant">Best for clean data imports.</p>
+      </div>
+    </div>
+
+    <div (click)="exportToExcel()" class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm hover:border-emerald-400 cursor-pointer transition-all flex items-center gap-md group">
+      <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 shrink-0 group-hover:bg-emerald-100 transition-colors">
+        <span class="material-symbols-outlined text-2xl">table_view</span>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary text-sm">Export spreadsheet as Excel</h3>
+        <p class="text-[11px] text-on-surface-variant">Best for pivot filters & tracking.</p>
+      </div>
+    </div>
+
+    <div (click)="exportToPDF()" class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm hover:border-red-400 cursor-pointer transition-all flex items-center gap-md group">
+      <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600 shrink-0 group-hover:bg-red-100 transition-colors">
+        <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary text-sm">Export report as Document PDF</h3>
+        <p class="text-[11px] text-on-surface-variant">Best for print-ready layout audits.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="space-y-sm">
+    <h3 class="text-sm font-bold text-primary px-xs">Statement Extraction Scope Preview</h3>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-outline-variant font-bold text-primary">
+            <th class="p-md">Date</th>
+            <th class="p-md">Description</th>
+            <th class="p-md">Type Vector</th>
+            <th class="p-md">Category Group</th>
+            <th class="p-md text-right">Amount Value</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant">
+          <tr *ngFor="let row of reportData" class="hover:bg-slate-50/20">
+            <td class="p-md font-mono text-on-surface-variant">{{ row.date }}</td>
+            <td class="p-md font-medium text-primary">{{ row.description }}</td>
+            <td class="p-md">
+              <span [ngClass]="row.type === 'Income' ? 'text-emerald-700 bg-emerald-50' : 'text-red-700 bg-red-50'" class="px-xs py-[2px] rounded font-bold text-[10px]">
+                {{ row.type }}
+              </span>
+            </td>
+            <td class="p-md text-on-surface-variant">{{ row.category }}</td>
+            <td class="p-md text-right font-bold font-mono" [ngClass]="row.type === 'Income' ? 'text-emerald-600' : 'text-red-600'">
+              {{ row.amount | number }} FCFA
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

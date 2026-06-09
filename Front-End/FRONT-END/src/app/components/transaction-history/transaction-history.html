@@ -1,0 +1,121 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary">Transaction History</h1>
+    <p class="text-on-surface-variant text-sm">Comprehensive audit ledger history with real-time parametric deep searches.</p>
+  </div>
+
+  <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm space-y-md">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+      
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-primary">Search Description</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+          <input type="text" [(ngModel)]="searchQuery" placeholder="Search accounts or vendors..." class="w-full pl-xl pr-sm py-xs border rounded-lg bg-surface text-on-surface text-xs focus:ring-1 focus:ring-primary focus:border-primary"/>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-primary">Transaction Type</label>
+        <select [(ngModel)]="filterType" class="w-full p-xs border rounded-lg bg-surface text-on-surface text-xs focus:ring-1 focus:ring-primary">
+          <option value="All">All Flows (In / Out)</option>
+          <option value="income">Inward Income Streams</option>
+          <option value="expense">Outward Expenses Debits</option>
+        </select>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-primary">Category Label</label>
+        <select [(ngModel)]="filterCategory" class="w-full p-xs border rounded-lg bg-surface text-on-surface text-xs focus:ring-1 focus:ring-primary">
+          <option value="All">All Categories</option>
+          <option *ngFor="let cat of categoriesList" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-primary">Execution Date</label>
+        <input type="date" [(ngModel)]="filterDate" class="w-full p-xs border rounded-lg bg-surface text-on-surface text-xs focus:ring-1 focus:ring-primary"/>
+      </div>
+
+    </div>
+
+    <div class="flex flex-wrap items-end justify-between gap-sm pt-xs border-t border-dashed">
+      <div class="flex items-center gap-sm flex-wrap">
+        <div class="space-y-1">
+          <label class="text-xs font-bold text-primary block">Min Amount (FCFA)</label>
+          <input type="number" [(ngModel)]="minAmount" placeholder="Min" class="w-28 p-xs border rounded-lg bg-surface text-on-surface text-xs focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-bold text-primary block">Max Amount (FCFA)</label>
+          <input type="number" [(ngModel)]="maxAmount" placeholder="Max" class="w-28 p-xs border rounded-lg bg-surface text-on-surface text-xs focus:ring-1 focus:ring-primary"/>
+        </div>
+      </div>
+
+      <button (click)="resetFilters()" class="px-md py-xs border border-outline rounded-lg text-xs font-semibold hover:bg-slate-50 flex items-center gap-xs text-on-surface-variant transition-colors">
+        <span class="material-symbols-outlined text-[16px]">restart_alt</span> Reset Filters
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+    <div class="p-md border-b border-outline-variant flex justify-between items-center bg-slate-50/50">
+      <h3 class="font-bold text-primary text-sm">Historical Master Ledger Entries</h3>
+      <span class="text-xs font-semibold px-xs py-1 bg-slate-100 text-on-surface-variant rounded">
+        Showing {{ filteredTransactions.length }} matching results
+      </span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 border-b border-outline-variant text-xs font-bold text-on-surface-variant uppercase">
+            <th class="px-md py-sm">Date</th>
+            <th class="px-md py-sm">Flow Type</th>
+            <th class="px-md py-sm">Description/Entity</th>
+            <th class="px-md py-sm">Category Segment</th>
+            <th class="px-md py-sm">Execution Engine</th>
+            <th class="px-md py-sm text-right">Amount Value</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant text-sm">
+          <tr *ngFor="let tx of filteredTransactions" class="hover:bg-slate-50/50 transition-colors">
+            <td class="px-md py-md text-xs text-on-surface whitespace-nowrap">{{ tx.date }}</td>
+            
+            <td class="px-md py-md">
+              <span class="px-xs py-[2px] rounded text-[10px] font-bold tracking-wide uppercase"
+                    [ngClass]="tx.type === 'income' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
+                {{ tx.type }}
+              </span>
+            </td>
+
+            <td class="px-md py-md font-semibold text-primary">{{ tx.description }}</td>
+            
+            <td class="px-md py-md">
+              <span class="px-xs py-[2px] bg-slate-100 text-on-surface-variant rounded text-[10px] font-bold uppercase">
+                {{ tx.category }}
+              </span>
+            </td>
+
+            <td class="px-md py-md text-on-surface-variant text-xs whitespace-nowrap">{{ tx.paymentMethod }}</td>
+            
+            <td class="px-md py-md text-right font-bold whitespace-nowrap"
+                [ngClass]="tx.type === 'income' ? 'text-emerald-600' : 'text-red-600'">
+              {{ tx.type === 'income' ? '+' : '-' }}{{ tx.amount }} FCFA
+            </td>
+          </tr>
+
+          @if (filteredTransactions.length === 0) {
+            <tr>
+              <td colspan="6" class="p-xl text-center text-sm text-outline font-medium bg-slate-50/20">
+                <span class="material-symbols-outlined text-[32px] block text-outline/60 mb-xs">search_off</span>
+                No financial transactions match your selected search filter criteria parameters.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

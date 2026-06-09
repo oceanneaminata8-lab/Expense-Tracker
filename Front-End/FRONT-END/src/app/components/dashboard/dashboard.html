@@ -1,0 +1,98 @@
+
+
+<div class="flex-grow flex flex-col h-full overflow-hidden">
+  <header class="w-full bg-surface border-b border-outline-variant flex justify-between items-center px-lg h-16">
+    <div class="flex items-center gap-md">
+      <div class="relative rounded-lg overflow-hidden border border-outline-variant">
+        <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+        <input class="bg-surface-container-low border-none focus:ring-0 pl-10 pr-md py-xs text-sm w-64" placeholder="Search transactions..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-md">
+      <button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+      <button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+      <div class="h-8 w-[1px] bg-outline-variant"></div>
+      <div class="flex items-center gap-sm group">
+        <div class="text-right">
+          <p class="text-sm font-semibold text-on-surface">{{ username }}</p>
+          <p class="text-xs text-on-surface-variant">Admin</p>
+        </div>
+        <div class="w-8 h-8 rounded-full border border-outline-variant bg-surface-container-high flex items-center justify-center font-bold text-xs">AS</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow overflow-y-auto p-lg custom-scrollbar">
+    <div class="max-w-7xl mx-auto space-y-lg">
+      
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+        <div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant">
+          <div class="flex justify-between items-start mb-sm">
+            <span class="text-on-surface-variant text-sm font-semibold">Total Balance</span>
+            <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-primary"><span class="material-symbols-outlined">account_balance_wallet</span></div>
+          </div>
+          <h2 class="text-3xl font-bold text-primary">{{ totalBalance | currency }}</h2>
+          <p class="text-xs text-emerald-600 font-semibold mt-xs">▲ +2.4% <span class="text-on-surface-variant font-normal">from last month</span></p>
+        </div>
+
+        <div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant">
+          <div class="flex justify-between items-start mb-sm">
+            <span class="text-on-surface-variant text-sm font-semibold">Monthly Income</span>
+            <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700"><span class="material-symbols-outlined">payments</span></div>
+          </div>
+          <h2 class="text-3xl font-bold text-primary">{{ monthlyIncome | currency }}</h2>
+          <p class="text-xs text-emerald-600 font-semibold mt-xs">▲ +12% <span class="text-on-surface-variant font-normal">v.s. target</span></p>
+        </div>
+
+        <div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant">
+          <div class="flex justify-between items-start mb-sm">
+            <span class="text-on-surface-variant text-sm font-semibold">Monthly Expenses</span>
+            <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-red-600"><span class="material-symbols-outlined">receipt_long</span></div>
+          </div>
+          <h2 class="text-3xl font-bold text-primary">{{ monthlyExpenses | currency }}</h2>
+          <p class="text-xs text-red-600 font-semibold mt-xs">▲ +5.1% <span class="text-on-surface-variant font-normal">v.s. last month</span></p>
+        </div>
+      </section>
+
+      <section class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden">
+        <div class="p-md border-b border-outline-variant flex justify-between items-center">
+          <h3 class="text-lg font-bold text-primary">Recent Transactions</h3>
+          <button class="text-primary text-sm font-semibold hover:underline">View All</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-md py-sm text-xs font-bold text-on-surface-variant uppercase tracking-wider">Date</th>
+                <th class="px-md py-sm text-xs font-bold text-on-surface-variant uppercase tracking-wider">Entity</th>
+                <th class="px-md py-sm text-xs font-bold text-on-surface-variant uppercase tracking-wider">Category</th>
+                <th class="px-md py-sm text-xs font-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+                <th class="px-md py-sm text-xs font-bold text-on-surface-variant uppercase tracking-wider text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr *ngFor="let item of transactions" class="hover:bg-slate-50 transition-colors">
+                <td class="px-md py-md text-sm text-on-surface">{{ item.date }}</td>
+                <td class="px-md py-md">
+                  <div class="flex items-center gap-sm">
+                    <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center"><span class="material-symbols-outlined text-md">{{ item.icon }}</span></div>
+                    <span class="text-sm font-semibold text-primary">{{ item.entity }}</span>
+                  </div>
+                </td>
+                <td class="px-md py-md"><span class="px-xs py-[2px] bg-slate-100 text-on-surface-variant rounded text-[10px] font-bold">{{ item.category }}</span></td>
+                <td class="px-md py-md">
+                  <span class="flex items-center gap-xs text-sm font-medium" [ngClass]="item.status === 'Completed' ? 'text-emerald-700' : 'text-slate-500'">
+                    <span class="w-2 h-2 rounded-full" [ngClass]="item.status === 'Completed' ? 'bg-emerald-600' : 'bg-slate-400'"></span> {{ item.status }}
+                  </span>
+                </td>
+                <td class="px-md py-md text-right text-sm font-bold" [ngClass]="item.isIncome ? 'text-emerald-600' : 'text-red-600'">
+                  {{ item.isIncome ? '+' : '-' }}{{ item.amount | currency }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

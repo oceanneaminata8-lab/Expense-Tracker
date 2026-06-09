@@ -1,0 +1,13 @@
+@use './app/components/auth-theme';
+@use './app/components/system-theme';
+
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Explicit fallback font configuration to match code.html layout */
+body {
+  font-family: 'Inter', sans-serif;
+  background: #ffffff;
+}

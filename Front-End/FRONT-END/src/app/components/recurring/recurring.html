@@ -1,0 +1,116 @@
+<div class="p-lg space-y-lg max-w-7xl mx-auto w-full">
+  
+  <div>
+    <h1 class="text-3xl font-bold text-primary">Automated Recurring Entries</h1>
+    <p class="text-on-surface-variant text-sm">Manage standing automated cash flows, payroll structures, lease operations, and periodic service subscriptions.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-md items-start">
+    
+    <div class="bg-surface-container-lowest p-md border border-outline-variant rounded-xl shadow-sm space-y-md">
+      <div>
+        <h3 class="text-base font-bold text-primary">Create Standing Automation Rule</h3>
+        <p class="text-xs text-on-surface-variant">Configure periodic self-executing cash vouchers.</p>
+      </div>
+
+      <hr class="border-outline-variant" />
+
+      <form (ngSubmit)="saveRecurringRule()" class="space-y-sm">
+        <div>
+          <label class="text-[11px] font-bold text-primary block mb-xs">Transaction Title Description</label>
+          <input type="text" [(ngModel)]="newTitle" name="title" placeholder="e.g., Netflix Subscription, Monthly Salary" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-xs">
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Flow Matrix Type</label>
+            <select [(ngModel)]="newType" name="type" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface">
+              <option value="expense">Expense Outflow</option>
+              <option value="income">Income Inflow</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Capital Amount</label>
+            <input type="number" [(ngModel)]="newAmount" name="amount" placeholder="Value (FCFA)" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-xs">
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Classification Group</label>
+            <select [(ngModel)]="newCategory" name="category" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface">
+              <option value="Salary">Salary Payoff</option>
+              <option value="Rent">Lease/Rent</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Utilities">Utilities</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-primary block mb-xs">Frequency Wave</label>
+            <select [(ngModel)]="newFrequency" name="frequency" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface">
+              <option value="Weekly">Weekly Cycle</option>
+              <option value="Monthly">Monthly Cycle</option>
+              <option value="Yearly">Yearly Cycle</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-primary block mb-xs">Initial Billing Target Anchor Date</label>
+          <input type="date" [(ngModel)]="newDate" name="date" class="w-full p-sm text-xs border rounded-lg bg-surface text-on-surface" required />
+        </div>
+
+        <button type="submit" class="w-full bg-primary text-white py-sm rounded-lg text-xs font-semibold hover:bg-opacity-90 transition-all flex items-center justify-center gap-xs mt-md">
+          <span class="material-symbols-outlined text-[16px]">schedule_send</span> Deploy Automation Hook
+        </button>
+      </form>
+    </div>
+
+    <div class="lg:col-span-2 space-y-sm">
+      <div *ngFor="let entry of schedules" class="p-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex items-center justify-between gap-sm transition-all">
+        
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+               [ngClass]="entry.type === 'income' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'">
+            <span class="material-symbols-outlined text-[20px]">
+              {{ entry.type === 'income' ? 'keyboard_double_arrow_up' : 'keyboard_double_arrow_down' }}
+            </span>
+          </div>
+
+          <div class="space-y-[2px]">
+            <h4 class="font-bold text-primary text-sm leading-tight">{{ entry.title }}</h4>
+            <div class="flex flex-wrap items-center gap-x-sm gap-y-0 text-[11px] text-on-surface-variant">
+              <span class="font-semibold px-xs py-[1px] rounded bg-slate-100 text-slate-700 text-[10px] uppercase tracking-wider">{{ entry.frequency }}</span>
+              <span>Category: <b>{{ entry.category }}</b></span>
+              <span>•</span>
+              <span>Next Execution Tick: <b class="text-primary">{{ entry.nextExecutionDate }}</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="text-right">
+            <span class="font-bold text-sm block" [ngClass]="entry.type === 'income' ? 'text-emerald-600' : 'text-red-600'">
+              {{ entry.type === 'income' ? '+' : '-' }} {{ entry.amount | number }} FCFA
+            </span>
+            <span class="text-[10px] uppercase font-bold" [ngClass]="entry.isActive ? 'text-emerald-500' : 'text-outline'">
+              {{ entry.isActive ? 'Active Engine' : 'Suspended' }}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-xs">
+            <button (click)="toggleScheduleStatus(entry.id)" class="p-xs hover:bg-slate-100 text-on-surface-variant rounded-lg transition-colors material-symbols-outlined text-[18px]" [title]="entry.isActive ? 'Pause' : 'Activate'">
+              {{ entry.isActive ? 'pause_circle' : 'play_circle' }}
+            </button>
+            <button (click)="deleteSchedule(entry.id)" class="p-xs hover:bg-red-50 text-red-600 rounded-lg transition-colors material-symbols-outlined text-[18px]">
+              delete_forever
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

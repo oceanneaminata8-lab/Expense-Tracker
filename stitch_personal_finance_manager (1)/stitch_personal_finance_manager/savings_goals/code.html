@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinTrack Pro - Savings Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#410004",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d8e3fb",
+                        "primary": "#091426",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "primary-container": "#1e293b",
+                        "secondary-fixed": "#6ffbbe",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline-variant": "#c5c6cd",
+                        "tertiary": "#330002",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "secondary": "#006c49",
+                        "primary-fixed-dim": "#bcc7de",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed": "#ffdad7",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-container": "#8590a6",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#545f73",
+                        "on-surface-variant": "#45474c",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "on-primary-fixed": "#111c2d",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#ff5250",
+                        "outline": "#75777d",
+                        "surface-container": "#eceef0",
+                        "tertiary-container": "#5a0008",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-primary": "#bcc7de",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#00714d",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "container-max": "1280px",
+                        "xl": "64px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h1": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface w-64 h-screen sticky left-0 top-0 border-r border-outline-variant dark:border-outline shadow-sm flex flex-col py-md px-sm h-full hidden md:flex">
+<div class="mb-lg px-sm">
+<h1 class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">FinTrack Pro</h1>
+<p class="text-on-surface-variant font-label-sm">Wealth Management</p>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 duration-150 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 duration-150 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Income</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 duration-150 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 duration-150 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">category</span>
+<span>Categories</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed bg-surface-container-high dark:bg-surface-variant active:scale-95 duration-150 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">flag</span>
+<span>Goals</span>
+</a>
+</nav>
+<div class="mt-auto px-sm pt-md border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Transaction
+            </button>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar Component -->
+<header class="bg-surface dark:bg-background w-full sticky top-0 z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center px-lg h-16 w-full">
+<div class="flex items-center gap-lg flex-1">
+<h2 class="md:hidden font-h3 text-h3 font-semibold text-primary dark:text-primary-fixed">FinTrack</h2>
+<div class="relative max-w-md w-full hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-full focus:ring-2 focus:ring-primary focus:outline-none text-body-sm" placeholder="Search financials..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User avatar" class="h-full w-full object-cover" data-alt="A professional headshot of a middle-aged man with a friendly expression, wearing a tailored navy blazer in a brightly lit, modern corporate office. The lighting is soft and natural, emphasizing a high-end, clean light-mode aesthetic. The composition is tight and focused, conveying competence and trustworthiness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqcX9kYMR6OElW92G19SiA_jZ7c-D1iyiv2DAgg2Ll_6B0SDPV75AsR2lHCqEpSeC_tuXwzBT0-hRHPn8_fRI7e5uNhU6OTa5pBhumYrBbBKhTJbajJ7LLkkyhyamBiEzM9tFrJryC-w74crqT0KR5NeKnlJ1T0roLjlV4OpgDPVPujD-lgjLT1e86f8Cat4lKBKKhztKsXUxjx2xzY53Kwezo9Bi3H47cH5q3Y457m4sigQPWrHrVdUicMrscIgNSoBszvPHS1ok"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="p-lg md:p-xl max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<h1 class="font-h1 text-h1 text-primary">Savings Goals</h1>
+<p class="text-on-surface-variant font-body-md mt-xs">Visualizing your path to financial freedom.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md flex items-center justify-center gap-sm hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+                    Add New Goal
+                </button>
+</div>
+<!-- Dashboard Summary (Asymmetric Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Progress</p>
+<h3 class="text-display font-display text-primary">$42,850.00</h3>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full text-label-sm font-bold">
+                            +12.5% this month
+                        </div>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 68%;"></div>
+</div>
+<div class="flex justify-between mt-sm text-label-sm text-on-surface-variant">
+<span>Overall Completion: 68%</span>
+<span>Target: $63,000.00</span>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container text-on-primary-container border border-primary-container rounded-xl p-md shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary-fixed">savings</span>
+<p class="mt-sm font-body-md">You're on track to reach 2 goals ahead of schedule!</p>
+</div>
+<a class="text-secondary-fixed font-label-md flex items-center gap-xs hover:underline mt-md" href="#">
+                        View Projections
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Goals Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Goal Card 1: New Car -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-h2">directions_car</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-h3 text-h3 text-primary mb-xs">New Car</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Tesla Model 3 Fund</p>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="text-h2 font-bold text-primary">$18,400</span>
+<span class="text-label-sm text-on-surface-variant">of $45,000</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 41%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-primary font-bold">41% Complete</span>
+<span class="text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                214 Days Remaining
+                            </span>
+</div>
+</div>
+</div>
+<!-- Goal Card 2: Emergency Fund -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-h2">emergency</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-h3 text-h3 text-primary mb-xs">Emergency Fund</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">6 Months Expenses</p>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="text-h2 font-bold text-secondary">$22,500</span>
+<span class="text-label-sm text-on-surface-variant">of $25,000</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 90%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-secondary font-bold">90% Complete</span>
+<span class="text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                45 Days Remaining
+                            </span>
+</div>
+</div>
+</div>
+<!-- Goal Card 3: Vacation -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-h2">beach_access</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h4 class="font-h3 text-h3 text-primary mb-xs">Vacation</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Summer in Santorini</p>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="text-h2 font-bold text-primary">$1,950</span>
+<span class="text-label-sm text-on-surface-variant">of $8,000</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full" style="width: 24%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-tertiary-container font-bold">24% Complete</span>
+<span class="text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                120 Days Remaining
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Insights Section -->
+<section class="mt-xl">
+<h2 class="font-h2 text-h2 text-primary mb-md">Contribution Insights</h2>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-label-sm text-on-surface-variant border-b border-outline-variant">
+<th class="px-md py-sm font-semibold">GOAL NAME</th>
+<th class="px-md py-sm font-semibold">LAST CONTRIBUTION</th>
+<th class="px-md py-sm font-semibold">MONTHLY AVG</th>
+<th class="px-md py-sm font-semibold">STATUS</th>
+<th class="px-md py-sm font-semibold text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors font-body-sm">
+<td class="px-md py-md font-medium text-primary">Emergency Fund</td>
+<td class="px-md py-md text-on-surface-variant">May 12, 2024</td>
+<td class="px-md py-md text-on-surface-variant">$1,200.00</td>
+<td class="px-md py-md">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full text-xs font-bold">On Track</span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-primary hover:underline font-label-md">Contribute</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors font-body-sm">
+<td class="px-md py-md font-medium text-primary">New Car</td>
+<td class="px-md py-md text-on-surface-variant">May 05, 2024</td>
+<td class="px-md py-md text-on-surface-variant">$850.00</td>
+<td class="px-md py-md">
+<span class="bg-surface-container-high text-on-surface-variant px-sm py-xs rounded-full text-xs font-bold">Needs Focus</span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-primary hover:underline font-label-md">Contribute</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors font-body-sm">
+<td class="px-md py-md font-medium text-primary">Vacation</td>
+<td class="px-md py-md text-on-surface-variant">Apr 28, 2024</td>
+<td class="px-md py-md text-on-surface-variant">$300.00</td>
+<td class="px-md py-md">
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-full text-xs font-bold">Behind</span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-primary hover:underline font-label-md">Contribute</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>
